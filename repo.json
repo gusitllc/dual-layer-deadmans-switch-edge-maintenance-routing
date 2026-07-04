@@ -1,0 +1,14 @@
+{
+  "name": "dual-layer-deadmans-switch-edge-maintenance-routing",
+  "description": "A TTL-stamped deploy-lock intent record reconciled against observed edge-route state, with a shared idempotent restore verb driven from three independent layers, provably non-interfering with in-progress deploys.",
+  "topics": [
+    "defensive-publication",
+    "prior-art",
+    "kubernetes",
+    "continuous-delivery",
+    "edge-routing",
+    "reliability"
+  ],
+  "visibility": "public",
+  "homepage": ""
+}

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you reference this defensive publication, please cite it as below."
+title: "Dual-Layer Dead-Man's Switch for Edge Maintenance Routing"
+abstract: >-
+  This defensive publication discloses a fail-closed control loop that prevents a maintenance page from outliving the deploy that raised it. Maintenance is engaged by rewriting the edge tunnel's route ConfigMap (gateway service to maintenance service) and, atomically, writing a TTL-stamped deploy-lock intent record. Recovery is layered and independent: an in-band EXIT/INT/TERM trap in the deploy process always attempts restore; a single idempotent ensure-off verb reconciles the ACTUAL observed edge route against the intent record; and a periodic watchdog CronJob runs that same verb out-of-band so a crashed or killed deploy still self-heals. The reconciler defers restoration while an unexpired lock exists and force-restores route, in-app flag, and lock only when the lock is absent or expired. The TTL is derived to outlast the worst-case rollout, so an active deploy is never exposed early, and a forgotten maintenance page is bounded to at most TTL plus one watchdog period. We establish dated, enabling public prior art over the mechanism. Published 2026-07-03 to establish dated public prior art.
+type: report
+authors:
+  - family-names: "Assuncao"
+    given-names: "Gustavo"
+    affiliation: "Gus IT LLC (Florida, USA)"
+version: "1.0"
+date-released: "2026-07-03"
+license: AGPL-3.0-or-later
+keywords:
+  - dead-man's switch
+  - deploy-lock TTL
+  - edge maintenance routing
+  - state reconciliation
+  - fail-closed CD
+  - watchdog CronJob
+  - idempotent restore
+  - intent-record divergence
+repository-code: "https://github.com/gusitllc/dual-layer-deadmans-switch-edge-maintenance-routing"

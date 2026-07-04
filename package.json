@@ -1,0 +1,27 @@
+{
+  "name": "dual-layer-deadmans-switch-edge-maintenance-routing",
+  "version": "1.0.0",
+  "description": "Defensive-publication reference implementation: A TTL-stamped deploy-lock intent record reconciled against observed edge-route state, with a shared idempotent restore verb driven from three independent layers, provably non-interfering with in-progress deploys.",
+  "license": "AGPL-3.0-or-later",
+  "private": false,
+  "type": "module",
+  "author": "Gustavo Assuncao, PhD (Gus IT LLC)",
+  "homepage": "https://github.com/gusitllc/dual-layer-deadmans-switch-edge-maintenance-routing",
+  "keywords": [
+    "dead-man's switch",
+    "deploy-lock TTL",
+    "edge maintenance routing",
+    "state reconciliation",
+    "fail-closed CD",
+    "watchdog CronJob",
+    "idempotent restore",
+    "intent-record divergence"
+  ],
+  "scripts": {
+    "start": "node src/example.js",
+    "test": "node src/example.js"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}
